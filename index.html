@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aranda Photography — Galeri Foto Personal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #080c10;
+    --surface: #0d1117;
+    --surface2: #131a22;
+    --border: #1e2a38;
+    --cyan: #00e5ff;
+    --cyan-dim: #00b8cc;
+    --purple: #7c3aed;
+    --green: #39d353;
+    --text: #c9d1d9;
+    --text-dim: #586069;
+    --white: #f0f6fc;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Space Grotesk', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--cyan); border-radius: 2px; }
+
+  /* CURSOR GLOW */
+  .cursor-glow {
+    position: fixed;
+    width: 400px;
+    height: 400px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0,229,255,0.04) 0%, transparent 70%);
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    z-index: 0;
+    transition: opacity 0.3s;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.2rem 4rem;
+    background: rgba(8, 12, 16, 0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 1rem;
+    color: var(--cyan);
+    letter-spacing: 0.05em;
+  }
+  .nav-logo span { color: var(--text-dim); }
+
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    color: var(--text-dim);
+    text-decoration: none;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+    cursor: pointer;
+  }
+  .nav-links a:hover, .nav-links a.active { color: var(--cyan); }
+
+  .nav-cta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--cyan);
+    border: 1px solid var(--cyan);
+    padding: 0.5rem 1.2rem;
+    text-decoration: none;
+    transition: background 0.2s, color 0.2s;
+    cursor: pointer;
+  }
+  .nav-cta:hover { background: var(--cyan); color: var(--bg); }
+
+  /* HERO */
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 8rem 4rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-grid-bg {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,229,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,229,255,0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 100%);
+  }
+
+  .hero-content { position: relative; z-index: 1; max-width: 800px; }
+
+  .hero-eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+    color: var(--cyan);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: block;
+    width: 40px;
+    height: 1px;
+    background: var(--cyan);
+  }
+
+  .hero-name {
+    font-size: clamp(3rem, 7vw, 5.5rem);
+    font-weight: 700;
+    line-height: 1.05;
+    color: var(--white);
+    letter-spacing: -0.02em;
+    margin-bottom: 0.3rem;
+  }
+
+  .hero-role {
+    font-size: clamp(1.5rem, 4vw, 2.8rem);
+    font-weight: 300;
+    color: var(--cyan);
+    margin-bottom: 1.8rem;
+    letter-spacing: -0.01em;
+  }
+
+  .hero-desc {
+    font-size: 1.05rem;
+    color: var(--text-dim);
+    max-width: 520px;
+    line-height: 1.8;
+    margin-bottom: 2.5rem;
+  }
+
+  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+  .btn-primary {
+    background: var(--cyan);
+    color: var(--bg);
+    padding: 0.85rem 2rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: opacity 0.2s, transform 0.2s;
+    display: inline-block;
+    border: none;
+    cursor: pointer;
+  }
+  .btn-primary:hover { opacity: 0.85; transform: translateY(-2px); }
+
+  .btn-secondary {
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 0.85rem 2rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.82rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: border-color 0.2s, color 0.2s;
+    display: inline-block;
+    cursor: pointer;
+    background: transparent;
+  }
+  .btn-secondary:hover { border-color: var(--cyan); color: var(--cyan); }
+
+  .hero-stats {
+    position: absolute;
+    right: 4rem;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    z-index: 1;
+  }
+
+  .stat-item { text-align: right; }
+  .stat-num {
+    font-size: 2.8rem;
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1;
+    font-feature-settings: 'tnum';
+  }
+  .stat-num span { color: var(--cyan); }
+  .stat-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--text-dim);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  .scroll-indicator {
+    position: absolute;
+    bottom: 2.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    z-index: 1;
+  }
+  .scroll-indicator span {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--text-dim);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+  .scroll-line {
+    width: 1px;
+    height: 50px;
+    background: linear-gradient(to bottom, var(--cyan), transparent);
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 1; }
+  }
+
+  /* SECTIONS */
+  section { padding: 6rem 4rem; position: relative; }
+  section + section { border-top: 1px solid var(--border); }
+
+  .section-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--cyan);
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+    max-width: 60px;
+  }
+
+  .section-title {
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 700;
+    color: var(--white);
+    letter-spacing: -0.02em;
+    margin-bottom: 1rem;
+  }
+
+  .section-sub {
+    color: var(--text-dim);
+    font-size: 1rem;
+    max-width: 480px;
+    margin-bottom: 3.5rem;
+    line-height: 1.75;
+  }
+
+  /* FILTER BUTTONS */
+  .filter-buttons {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 3rem;
+    flex-wrap: wrap;
+  }
+
+  .filter-btn {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    color: var(--text-dim);
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    padding: 0.6rem 1.2rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .filter-btn:hover { border-color: var(--cyan); color: var(--cyan); }
+  .filter-btn.active {
+    background: var(--cyan);
+    color: var(--bg);
+    border-color: var(--cyan);
+  }
+
+  /* GALLERY */
+  #gallery { background: var(--surface); }
+
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .gallery-item {
+    position: relative;
+    overflow: hidden;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    aspect-ratio: 1;
+    cursor: pointer;
+    transition: transform 0.3s, border-color 0.3s;
+  }
+
+  .gallery-item:hover { transform: translateY(-4px); border-color: rgba(0,229,255,0.3); }
+  .gallery-item:hover::before { transform: scaleX(1); }
+
+  .gallery-item::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--cyan), var(--purple));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s;
+    z-index: 2;
+  }
+
+  .gallery-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s;
+  }
+
+  .gallery-item:hover .gallery-img { transform: scale(1.05); }
+
+  .gallery-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 229, 255, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s;
+    z-index: 1;
+  }
+
+  .gallery-item:hover .gallery-overlay { opacity: 1; }
+
+  .gallery-info {
+    text-align: center;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 1.5rem;
+    background: linear-gradient(to top, rgba(8,12,16,0.95), transparent);
+    transform: translateY(100%);
+    transition: transform 0.3s;
+    z-index: 3;
+  }
+
+  .gallery-item:hover .gallery-info { transform: translateY(0); }
+
+  .gallery-title {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 0.3rem;
+  }
+
+  .gallery-category {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--cyan);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  /* MODAL */
+  .modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(8, 12, 16, 0.95);
+    z-index: 200;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+  }
+
+  .modal.active { display: flex; }
+
+  .modal-content {
+    position: relative;
+    max-width: 90vw;
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .modal-img {
+    max-width: 100%;
+    max-height: 80vh;
+    object-fit: contain;
+  }
+
+  .modal-close {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    font-size: 2rem;
+    color: var(--cyan);
+    cursor: pointer;
+    transition: color 0.2s;
+    z-index: 210;
+  }
+
+  .modal-close:hover { color: var(--white); }
+
+  .modal-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 2rem;
+    color: var(--cyan);
+    cursor: pointer;
+    padding: 1rem;
+    transition: color 0.2s;
+    z-index: 210;
+  }
+
+  .modal-nav:hover { color: var(--white); }
+
+  .modal-prev { left: 1rem; }
+  .modal-next { right: 1rem; }
+
+  .modal-info {
+    margin-top: 1rem;
+    text-align: center;
+  }
+
+  .modal-title {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 0.3rem;
+  }
+
+  .modal-category {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--cyan);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  /* ABOUT */
+  #about { background: var(--bg); }
+
+  .about-content {
+    max-width: 700px;
+  }
+
+  .about-text {
+    color: var(--text-dim);
+    line-height: 1.9;
+    margin-bottom: 1.5rem;
+  }
+
+  .about-highlight {
+    color: var(--cyan);
+    font-weight: 600;
+  }
+
+  .about-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 2rem;
+    margin-top: 3rem;
+  }
+
+  .about-stat-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .about-stat-num {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--white);
+  }
+
+  .about-stat-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--text-dim);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  /* CONTACT */
+  #contact { background: var(--surface); }
+
+  .contact-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  .contact-big {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    margin-bottom: 1.5rem;
+  }
+  .contact-big span { color: var(--cyan); }
+
+  .contact-links { display: flex; flex-direction: column; gap: 1rem; margin-top: 2.5rem; }
+  .contact-link {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    text-decoration: none;
+    color: var(--text-dim);
+    transition: color 0.2s;
+    padding: 0.8rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .contact-link:hover { color: var(--cyan); }
+  .contact-link-icon {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--text-dim);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    width: 80px;
+    flex-shrink: 0;
+  }
+  .contact-link:hover .contact-link-icon { color: var(--cyan); }
+  .contact-link-val { font-size: 0.95rem; }
+
+  .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+  .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+  .form-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--text-dim);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+  .form-input, .form-textarea {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 0.85rem 1rem;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.9rem;
+    outline: none;
+    transition: border-color 0.2s;
+    resize: vertical;
+  }
+  .form-input:focus, .form-textarea:focus { border-color: var(--cyan); }
+  .form-textarea { min-height: 120px; }
+
+  /* FOOTER */
+  footer {
+    padding: 2rem 4rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .footer-left {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--text-dim);
+    letter-spacing: 0.08em;
+  }
+  .footer-right {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--text-dim);
+    letter-spacing: 0.08em;
+  }
+  .footer-right span { color: var(--cyan); }
+
+  /* FADE IN ANIMATION */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    section { padding: 4rem 1.5rem; }
+    #hero { padding: 7rem 1.5rem 3rem; }
+    .hero-stats { display: none; }
+    .contact-layout { grid-template-columns: 1fr; gap: 2rem; }
+    footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+    .gallery-grid { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor-glow" id="cursorGlow"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo"><span>📸</span> Aranda Photo</div>
+  <ul class="nav-links">
+    <li><a onclick="scrollToSection('gallery')">Galeri</a></li>
+    <li><a onclick="scrollToSection('about')">Tentang</a></li>
+    <li><a onclick="scrollToSection('contact')">Kontak</a></li>
+  </ul>
+  <a onclick="scrollToSection('contact')" class="nav-cta">Hubungi Saya</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">📷 Fotografi Personal</div>
+    <h1 class="hero-name">Aranda</h1>
+    <div class="hero-role">Photographer</div>
+    <p class="hero-desc">
+      Mengabadikan momen berharga melalui lensa. Spesialis fotografi olahraga, wisuda, dan arsitektur urban. 
+      Setiap foto menceritakan sebuah kisah.
+    </p>
+    <div class="hero-actions">
+      <a onclick="scrollToSection('gallery')" class="btn-primary">Lihat Galeri</a>
+      <a onclick="scrollToSection('contact')" class="btn-secondary">Hubungi Saya</a>
+    </div>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat-item">
+      <div class="stat-num">500<span>+</span></div>
+      <div class="stat-label">Foto Diambil</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">50<span>+</span></div>
+      <div class="stat-label">Event Terdokumentasi</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">3</div>
+      <div class="stat-label">Kategori Utama</div>
+    </div>
+  </div>
+
+  <div class="scroll-indicator">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="section-label">Portfolio</div>
+  <h2 class="section-title">Koleksi Foto Saya</h2>
+  <p class="section-sub">Jelajahi koleksi fotografi saya yang mencakup momen olahraga, wisuda, dan keindahan arsitektur.</p>
+
+  <div class="filter-buttons">
+    <button class="filter-btn active" onclick="filterGallery('all')">Semua</button>
+    <button class="filter-btn" onclick="filterGallery('olahraga')">Olahraga</button>
+    <button class="filter-btn" onclick="filterGallery('wisuda')">Wisuda</button>
+    <button class="filter-btn" onclick="filterGallery('kodak')">Kodak Gedung/Jalan</button>
+  </div>
+
+  <div class="gallery-grid" id="galleryGrid">
+    <!-- Gallery items akan ditambahkan via JavaScript -->
+  </div>
+</section>
+
+<!-- MODAL -->
+<div class="modal" id="photoModal">
+  <div class="modal-close" onclick="closeModal()">✕</div>
+  <div class="modal-nav modal-prev" onclick="prevPhoto()">‹</div>
+  <div class="modal-content">
+    <img id="modalImg" class="modal-img" src="" alt="">
+    <div class="modal-info">
+      <div class="modal-title" id="modalTitle">Judul Foto</div>
+      <div class="modal-category" id="modalCategory">Kategori</div>
+    </div>
+  </div>
+  <div class="modal-nav modal-next" onclick="nextPhoto()">›</div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-label">Tentang</div>
+  <h2 class="section-title">Tentang Saya</h2>
+  
+  <div class="about-content">
+    <p class="about-text">
+      Halo! Saya Aranda, seorang fotografer yang passionate dalam mengabadikan momen-momen berharga. 
+      Perjalanan fotografi saya dimulai dengan rasa penasaran sederhana tentang cara menangkap cahaya dan emosi 
+      dalam setiap frame.
+    </p>
+    
+    <p class="about-text">
+      Saya spesialis dalam tiga area utama: <span class="about-highlight">fotografi olahraga</span> yang dinamis, 
+      <span class="about-highlight">fotografi wisuda</span> yang penuh kebermaknaan, dan 
+      <span class="about-highlight">fotografi arsitektur urban</span> yang menakjubkan. Setiap proyek adalah 
+      kesempatan untuk bercerita dan menciptakan kenangan yang tak terlupakan.
+    </p>
+
+    <p class="about-text">
+      Dengan pengalaman dalam berbagai kondisi cahaya dan situasi, saya berkomitmen untuk memberikan hasil 
+      fotografi berkualitas tinggi yang melampaui ekspektasi. Mari bersama-sama menciptakan visual yang menginspirasi!
+    </p>
+
+    <div class="about-stats">
+      <div class="about-stat-item">
+        <div class="about-stat-num">500+</div>
+        <div class="about-stat-label">Total Foto</div>
+      </div>
+      <div class="about-stat-item">
+        <div class="about-stat-num">50+</div>
+        <div class="about-stat-label">Event Sukses</div>
+      </div>
+      <div class="about-stat-item">
+        <div class="about-stat-num">100%</div>
+        <div class="about-stat-label">Kepuasan Klien</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-layout">
+    <div>
+      <div class="section-label">Hubungi</div>
+      <div class="contact-big">Mari <br><span>Berkolaborasi</span></div>
+      <p style="color:var(--text-dim); font-size:0.95rem; line-height:1.75; max-width:400px;">
+        Tertarik dengan karya saya? Saya terbuka untuk proyek fotografi, booking event, atau sekadar diskusi. 
+        Respon dalam 24 jam.
+      </p>
+      <div class="contact-links">
+        <a href="mailto:aranda@photo.dev" class="contact-link">
+          <span class="contact-link-icon">Email</span>
+          <span class="contact-link-val">aranda@photo.dev</span>
+        </a>
+        <a href="#" class="contact-link">
+          <span class="contact-link-icon">Instagram</span>
+          <span class="contact-link-val">@arandaphotography</span>
+        </a>
+        <a href="#" class="contact-link">
+          <span class="contact-link-icon">WhatsApp</span>
+          <span class="contact-link-val">+62 812 3456 7890</span>
+        </a>
+      </div>
+    </div>
+
+    <div>
+      <div class="contact-form">
+        <div class="form-group">
+          <label class="form-label">Nama</label>
+          <input type="text" class="form-input" placeholder="Nama Anda">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email</label>
+          <input type="email" class="form-input" placeholder="email@anda.com">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Pesan</label>
+          <textarea class="form-textarea" placeholder="Ceritakan kebutuhan fotografi Anda..."></textarea>
+        </div>
+        <button class="btn-primary" style="align-self:flex-start; border:none;" onclick="submitForm(this)">Kirim Pesan →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-left">© 2026 Aranda Photography · Dibuat dengan 📸 & TypeScript</div>
+  <div class="footer-right">Photographer · <span>Indonesia</span></div>
+</footer>
+
+<script>
+  // Sample photo data - ganti dengan foto Anda yang sebenarnya
+  const photos = [
+    { id: 1, title: "Aksi Seru", category: "olahraga", image: "https://via.placeholder.com/400x400?text=Olahraga+1" },
+    { id: 2, title: "Momen Wisuda", category: "wisuda", image: "https://via.placeholder.com/400x400?text=Wisuda+1" },
+    { id: 3, title: "Gedung Megah", category: "kodak", image: "https://via.placeholder.com/400x400?text=Kodak+1" },
+    { id: 4, title: "Pertandingan Seru", category: "olahraga", image: "https://via.placeholder.com/400x400?text=Olahraga+2" },
+    { id: 5, title: "Wisuda Bahagia", category: "wisuda", image: "https://via.placeholder.com/400x400?text=Wisuda+2" },
+    { id: 6, title: "Jalan Kota", category: "kodak", image: "https://via.placeholder.com/400x400?text=Kodak+2" },
+    { id: 7, title: "Olahraga Ekstrim", category: "olahraga", image: "https://via.placeholder.com/400x400?text=Olahraga+3" },
+    { id: 8, title: "Wisuda Emosional", category: "wisuda", image: "https://via.placeholder.com/400x400?text=Wisuda+3" },
+    { id: 9, title: "Arsitektur Modern", category: "kodak", image: "https://via.placeholder.com/400x400?text=Kodak+3" },
+  ];
+
+  let currentFilter = 'all';
+  let currentPhotoIndex = 0;
+
+  // Cursor glow
+  const glow = document.getElementById('cursorGlow');
+  document.addEventListener('mousemove', e => {
+    glow.style.left = e.clientX + 'px';
+    glow.style.top = e.clientY + 'px';
+  });
+
+  // Fade in on scroll
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  // Scroll to section
+  function scrollToSection(sectionId) {
+    const element = document.getElementById(sectionId);
+    element.scrollIntoView({ behavior: 'smooth' });
+  }
+
+  // Filter gallery
+  function filterGallery(category) {
+    currentFilter = category;
+    document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+    event.target.classList.add('active');
+    renderGallery();
+  }
+
+  // Render gallery
+  function renderGallery() {
+    const gallery = document.getElementById('galleryGrid');
+    gallery.innerHTML = '';
+
+    const filteredPhotos = currentFilter === 'all' 
+      ? photos 
+      : photos.filter(p => p.category === currentFilter);
+
+    filteredPhotos.forEach((photo, index) => {
+      const item = document.createElement('div');
+      item.className = 'gallery-item fade-in visible';
+      item.onclick = () => openModal(index, filteredPhotos);
+      item.innerHTML = `
+        <img src="${photo.image}" alt="${photo.title}" class="gallery-img">
+        <div class="gallery-overlay"></div>
+        <div class="gallery-info">
+          <div class="gallery-title">${photo.title}</div>
+          <div class="gallery-category">${photo.category}</div>
+        </div>
+      `;
+      gallery.appendChild(item);
+    });
+  }
+
+  // Modal functions
+  function openModal(index, photoList) {
+    const modal = document.getElementById('photoModal');
+    const filteredPhotos = currentFilter === 'all' 
+      ? photos 
+      : photos.filter(p => p.category === currentFilter);
+    
+    currentPhotoIndex = index;
+    updateModal(filteredPhotos);
+    modal.classList.add('active');
+  }
+
+  function closeModal() {
+    document.getElementById('photoModal').classList.remove('active');
+  }
+
+  function updateModal(photoList) {
+    const photo = photoList[currentPhotoIndex];
+    document.getElementById('modalImg').src = photo.image;
+    document.getElementById('modalTitle').textContent = photo.title;
+    document.getElementById('modalCategory').textContent = photo.category.charAt(0).toUpperCase() + photo.category.slice(1);
+  }
+
+  function nextPhoto() {
+    const filteredPhotos = currentFilter === 'all' 
+      ? photos 
+      : photos.filter(p => p.category === currentFilter);
+    
+    currentPhotoIndex = (currentPhotoIndex + 1) % filteredPhotos.length;
+    updateModal(filteredPhotos);
+  }
+
+  function prevPhoto() {
+    const filteredPhotos = currentFilter === 'all' 
+      ? photos 
+      : photos.filter(p => p.category === currentFilter);
+    
+    currentPhotoIndex = (currentPhotoIndex - 1 + filteredPhotos.length) % filteredPhotos.length;
+    updateModal(filteredPhotos);
+  }
+
+  // Close modal on Escape
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeModal();
+    if (e.key === 'ArrowRight') nextPhoto();
+    if (e.key === 'ArrowLeft') prevPhoto();
+  });
+
+  // Form submit
+  function submitForm(btn) {
+    btn.textContent = '✓ Terkirim!';
+    btn.style.background = 'var(--green)';
+    setTimeout(() => {
+      btn.textContent = 'Kirim Pesan →';
+      btn.style.background = '';
+    }, 3000);
+  }
+
+  // Initialize gallery
+  renderGallery();
+</script>
+</body>
+</html>
